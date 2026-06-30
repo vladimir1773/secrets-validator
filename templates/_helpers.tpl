@@ -1,18 +1,28 @@
+{{/* Make a value safe for Kubernetes DNS-style resource names. */}}
+{{- define "kubeseal-decryptor.dnsName" -}}
+{{- $name := lower . -}}
+{{- $name = regexReplaceAll "[^a-z0-9.-]+" $name "-" -}}
+{{- $name = regexReplaceAll "^[^a-z0-9]+" $name "" -}}
+{{- $name = regexReplaceAll "[^a-z0-9]+$" $name "" -}}
+{{- $name | trunc 253 | trimSuffix "-" | trimSuffix "." -}}
+{{- end -}}
+
 {{/* Expand the chart name. */}}
 {{- define "kubeseal-decryptor.name" -}}
-{{- default .Chart.Name .Values.nameOverride | trunc 63 | trimSuffix "-" -}}
+{{- include "kubeseal-decryptor.dnsName" (default .Chart.Name .Values.nameOverride) | trunc 63 | trimSuffix "-" -}}
 {{- end -}}
 
 {{/* Create a default fully qualified app name. */}}
 {{- define "kubeseal-decryptor.fullname" -}}
 {{- if .Values.fullnameOverride -}}
-{{- .Values.fullnameOverride | trunc 63 | trimSuffix "-" -}}
+{{- include "kubeseal-decryptor.dnsName" .Values.fullnameOverride | trunc 63 | trimSuffix "-" -}}
 {{- else -}}
-{{- $name := default .Chart.Name .Values.nameOverride -}}
-{{- if contains $name .Release.Name -}}
-{{- .Release.Name | trunc 63 | trimSuffix "-" -}}
+{{- $name := include "kubeseal-decryptor.name" . -}}
+{{- $releaseName := include "kubeseal-decryptor.dnsName" .Release.Name -}}
+{{- if contains $name $releaseName -}}
+{{- $releaseName | trunc 63 | trimSuffix "-" -}}
 {{- else -}}
-{{- printf "%s-%s" .Release.Name $name | trunc 63 | trimSuffix "-" -}}
+{{- include "kubeseal-decryptor.dnsName" (printf "%s-%s" $releaseName $name) | trunc 63 | trimSuffix "-" -}}
 {{- end -}}
 {{- end -}}
 {{- end -}}

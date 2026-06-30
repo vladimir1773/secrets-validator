@@ -46,5 +46,4 @@ Supported buckets:
 scope: strict # strict | namespace-wide | cluster-wide
 ```
 
-With `strict`, seal each value for the rendered Secret name and namespace. The
-rendered name is `<release>-kubeseal-decryptor-<bucket>`.
+With `strict`, seal each value for the rendered Secret name and namespace. The rendered name is `<release>-kubeseal-decryptor-<bucket-suffix>` and is normalized to a lowercase DNS-style Kubernetes resource name.
