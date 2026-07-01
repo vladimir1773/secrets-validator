@@ -74,5 +74,9 @@ spec:
       namespace: {{ $root.Release.Namespace | quote }}
       labels:
 {{ include "kubeseal-decryptor.labels" $root | indent 8 }}
+{{- if $scopeAnnotations }}
+      annotations:
+{{ $scopeAnnotations | indent 8 }}
+{{- end }}
     type: {{ $type | quote }}
 {{- end -}}

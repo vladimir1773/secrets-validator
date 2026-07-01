@@ -20,4 +20,4 @@ sshAuth: {}
 #  ssh-privatekey: Ag...
 
 # One of: strict, namespace-wide, cluster-wide.
-scope: strict
+scope: cluster-wide

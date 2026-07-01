@@ -43,7 +43,9 @@ Supported buckets:
 ## Scope
 
 ```yaml
-scope: strict # strict | namespace-wide | cluster-wide
+scope: cluster-wide # strict | namespace-wide | cluster-wide
 ```
 
-With `strict`, seal each value for the rendered Secret name and namespace. The rendered name is `<release>-kubeseal-decryptor-<bucket-suffix>` and is normalized to a lowercase DNS-style Kubernetes resource name.
+By default, values are expected to be sealed with `cluster-wide` scope. With `strict`, seal each value for the rendered Secret name and namespace. The rendered name is `<release>-kubeseal-decryptor-<bucket-suffix>` and is normalized to a lowercase DNS-style Kubernetes resource name.
+
+For `namespace-wide` and `cluster-wide`, the scope annotation is rendered on both the SealedSecret metadata and `spec.template.metadata.annotations` to match kubeseal-generated manifests.
